@@ -142,9 +142,9 @@ body[dir=rtl] .docname{margin-left:0;margin-right:12px;border-left:0;border-righ
  default:return '';}}
  function addVectorShape(type){saveHistory();const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','shape-object');g.setAttribute('data-shape',type);g.setAttribute('transform','translate('+(width/2-180)+' '+(height/2-120)+')');g.innerHTML=shapeMarkup(type);svg.appendChild(g);selectShape(g);setStatus(shapeNames[type]+' added · Vector');}
  function selectShape(g){document.querySelectorAll('.shape-object').forEach(x=>x.classList.remove('selected'));selectedShape=g;if(g)g.classList.add('selected');}
- svg.addEventListener('pointerdown',e=>{const g=e.target.closest('.shape-object');if(!g)return;e.stopPropagation();selectShape(g);const p=point(e),m=/translate\(([-\d.]+)[ ,]([-\d.]+)\)/.exec(g.getAttribute('transform')||'translate(0 0)');shapeDrag={g,x:p.x,y:p.y,tx:+m[1],ty:+m[2]};svg.setPointerCapture(e.pointerId);});
+ svg.addEventListener('pointerdown',e=>{const g=e.target.closest('.shape-object');if(!g)return;e.stopPropagation();selectShape(g);const p=point(e),m=/translate\(([-\d.]+)[ ,]([-\d.]+)\)/.exec(g.getAttribute('transform')||'translate(0 0)');saveHistory();shapeDrag={g,x:p.x,y:p.y,tx:+m[1],ty:+m[2]};svg.setPointerCapture(e.pointerId);});
  svg.addEventListener('pointermove',e=>{if(!shapeDrag)return;const p=point(e);shapeDrag.g.setAttribute('transform','translate('+(shapeDrag.tx+p.x-shapeDrag.x)+' '+(shapeDrag.ty+p.y-shapeDrag.y)+')');});
- svg.addEventListener('pointerup',()=>{if(shapeDrag){shapeDrag=null;saveHistory();setStatus('Vector shape moved');}});
+ svg.addEventListener('pointerup',()=>{if(shapeDrag){shapeDrag=null;setStatus('Vector shape moved');}});
  document.querySelectorAll('[data-shape]').forEach(btn=>btn.onclick=()=>addVectorShape(btn.dataset.shape));
  $('shapeSearch').oninput=()=>{const q=$('shapeSearch').value.trim().toLowerCase();document.querySelectorAll('[data-shape]').forEach(btn=>btn.classList.toggle('hidden',!shapeNames[btn.dataset.shape].toLowerCase().includes(q)));};
 
