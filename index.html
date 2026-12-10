@@ -34,29 +34,6 @@
 </style>
 </head>
 <body>
-<section class="welcome-screen" id="welcomeScreen" aria-label="الترحيب">
- <div class="welcome-card">
-  <div class="welcome-brand"><div class="welcome-mark">S</div><div>SEIF ARTIST<div style="font-size:9px;color:var(--muted);letter-spacing:3px;margin-top:4px">DIGITAL DRAWING STUDIO</div></div></div>
-  <div class="welcome-message" id="welcomeMessage">أهلاً بك في عالمك الإبداعي</div>
-  <p class="welcome-sub">قبل أن تبدأ، جهّز مساحة الرسم واختر الاسم والإعدادات التي تفضّلها. يمكنك تغييرها لاحقاً من داخل الاستوديو.</p>
-  <label class="welcome-label" for="artistName">ما الاسم الذي تريد أن نستخدمه؟</label>
-  <input class="welcome-input" id="artistName" maxlength="24" placeholder="اكتب اسمك هنا" autocomplete="nickname">
-  <label class="welcome-label">اتجاه مساحة الرسم</label>
-  <div class="welcome-options">
-   <button class="welcome-choice active" id="welcomeLandscape">▰ أفقي <small style="display:block;color:var(--muted);margin-top:5px">موصى به للرسم الواسع</small></button>
-   <button class="welcome-choice" id="welcomePortrait">▯ عمودي <small style="display:block;color:var(--muted);margin-top:5px">للملصقات والرسم الطولي</small></button>
-  </div>
-  <label class="welcome-label">خلفية الرسم</label>
-  <div class="welcome-colors">
-   <button class="welcome-color active" data-bg="#ffffff" style="background:#fff" title="أبيض"></button>
-   <button class="welcome-color" data-bg="#1e1e22" style="background:#1e1e22" title="داكن"></button>
-   <button class="welcome-color" data-bg="#e9e4d8" style="background:#e9e4d8" title="ورقي"></button>
-   <button class="welcome-color" data-bg="transparent" style="background:repeating-conic-gradient(#bbb 0 25%,#fff 0 50%) 0/12px 12px" title="شفاف"></button>
-   <input id="welcomeCustomBg" type="color" value="#ffffff" title="لون مخصص" style="width:35px;height:35px;padding:2px;border:1px solid var(--line);border-radius:9px;background:#222">
-  </div>
-  <div class="welcome-bottom"><span class="user-number" id="welcomeUserNumber">رقم المستخدم —</span><button class="primary welcome-start" id="startStudio">ابدأ الرسم ←</button></div>
- </div>
-</section>
 <div class="app">
 <header class="topbar">
  <div class="brand"><div class="brand-mark">S</div><div>SEIF ARTIST<small>DIGITAL DRAWING STUDIO</small></div></div>
@@ -114,7 +91,7 @@
 
   <div class="section"><h3>الشكل</h3><div class="shape-grid"><button data-tool="line">خط</button><button data-tool="rect">مستطيل</button><button data-tool="ellipse">بيضاوي</button><button data-tool="arrow">سهم</button><button data-tool="brush">حر</button><button data-tool="eraser">ممحاة</button></div></div>
   
-   <div class="section"><h3>اتجاه مساحة العمل</h3><div class="orientation-control"><button id="landscapeBtn" class="active">▰ أفقي</button><button id="portraitBtn">▯ عمودي</button></div><div class="orientation-note" id="orientationNote">★ الوضع الأفقي موصى به للرسم والعمل الواسع</div><p class="hint">يمكنك تغيير الاتجاه في أي وقت. سيتم الحفاظ على رسوماتك وطبقاتك أثناء التحويل.</p></div>
+   <div class="section"><h3>الملف الشخصي</h3><div class="field"><label for="artistNameSetting">اسم الفنان (اختياري)</label><input id="artistNameSetting" maxlength="24" placeholder="أضف اسمك لاحقاً" style="width:100%;padding:9px;border:1px solid var(--line);border-radius:9px;background:#19191e;color:var(--text)"></div><button id="saveArtistName" style="width:100%;padding:8px">حفظ الاسم</button></div>\n   <div class="section"><h3>اتجاه مساحة العمل</h3><div class="orientation-control"><button id="landscapeBtn" class="active">▰ أفقي</button><button id="portraitBtn">▯ عمودي</button></div><div class="orientation-note" id="orientationNote">★ الوضع الأفقي موصى به للرسم والعمل الواسع</div><p class="hint">يمكنك تغيير الاتجاه في أي وقت. سيتم الحفاظ على رسوماتك وطبقاتك أثناء التحويل.</p></div>
   <div class="section"><h3>اللوحة</h3><div class="field"><label>لون الخلفية</label><div class="color-row"><input id="paperColor" type="color" value="#ffffff"><span class="hint">خلفية مساحة العمل</span></div><button id="transparentBg" style="width:100%;padding:8px;margin-top:8px">خلفية شفافة</button></div><button id="resetView" style="width:100%;padding:9px">إعادة ضبط العرض</button></div>
   <div class="hint">نصيحة: اسحب على اللوحة للرسم. استخدم Ctrl + Z للتراجع و Ctrl + Shift + Z للإعادة. يمكنك تنزيل عملك بصيغة PNG.</div>
  </aside>
@@ -127,8 +104,7 @@ const paper=document.getElementById('paper'), viewport=document.getElementById('
 let tool='brush',color='#24242a',size=8,opacity=1,drawing=false,start=null,last=null,history=[],redo=[],zoom=1;
 let layers=[],activeLayer=0,brushPreset='ink',tip='round',hue=35,saturation=.85,brightness=.9;
 let orientation='landscape',docW=1600,docH=1100;
-let backgroundMode='#ffffff',artistName=localStorage.getItem('seifArtistName')||'',userNumber=localStorage.getItem('seifArtistUserNumber');
-if(!userNumber){userNumber=''+(1000+Math.floor(Math.random()*9000));localStorage.setItem('seifArtistUserNumber',userNumber)}
+let backgroundMode='#ffffff',artistName=localStorage.getItem('seifArtistName')||'';
 const names={brush:'الفرشاة',eraser:'الممحاة',fill:'دلو التعبئة',line:'خط مستقيم',rect:'مستطيل',ellipse:'بيضاوي',arrow:'سهم',hand:'تحريك اللوحة'};
 const art=document.getElementById('art'),preview=document.getElementById('preview'),pctx=preview.getContext('2d');
 function makeLayer(name){const c=document.createElement('canvas');c.width=docW;c.height=docH;c.style.cssText='position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none';paper.insertBefore(c,preview);const layer={name,canvas:c,ctx:c.getContext('2d'),visible:true};c.addEventListener('pointerdown',down);c.addEventListener('pointermove',move);c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);return layer}
@@ -185,24 +161,15 @@ function setOrientation(mode){if(mode===orientation)return;const nextW=mode==='l
 document.getElementById('landscapeBtn').onclick=()=>setOrientation('landscape');document.getElementById('portraitBtn').onclick=()=>setOrientation('portrait');
 function setZoom(v){zoom=Math.max(.5,Math.min(2,v));paper.style.transform='scale('+zoom+')';paper.style.transformOrigin='center center';document.getElementById('zoomLabel').textContent=Math.round(zoom*100)+'%'}document.getElementById('zoomIn').onclick=()=>setZoom(zoom+.1);document.getElementById('zoomOut').onclick=()=>setZoom(zoom-.1);document.getElementById('resetView').onclick=()=>{setZoom(1);viewport.scrollTo(0,0)};
 document.addEventListener('keydown',e=>{if(e.target.matches('input,select'))return;if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();(e.shiftKey?document.getElementById('redoBtn'):document.getElementById('undoBtn')).click()}else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='y'){e.preventDefault();document.getElementById('redoBtn').click()}else if(e.key.toLowerCase()==='b')selectTool('brush');else if(e.key.toLowerCase()==='e')selectTool('eraser');else if(e.key.toLowerCase()==='g')selectTool('fill')});
-// Welcome flow: name, local profile number, orientation and drawing background
-const greetings=['أهلاً بك! لنحوّل أفكارك إلى أعمال فنية.','مرحباً بك في مساحة إبداعك.','جاهز للإبداع؟ لوحتك بانتظارك.','كل رسمة تبدأ بفكرة… ابدأ فكرتك اليوم.'];
-document.getElementById('welcomeMessage').textContent=greetings[Math.floor(Math.random()*greetings.length)];
-document.getElementById('artistName').value=artistName;
-document.getElementById('welcomeUserNumber').textContent='رقم المستخدم على هذا الجهاز: #'+userNumber;
-let welcomeOrientation='landscape';
-document.getElementById('welcomeLandscape').onclick=()=>{welcomeOrientation='landscape';document.getElementById('welcomeLandscape').classList.add('active');document.getElementById('welcomePortrait').classList.remove('active')};
-document.getElementById('welcomePortrait').onclick=()=>{welcomeOrientation='portrait';document.getElementById('welcomePortrait').classList.add('active');document.getElementById('welcomeLandscape').classList.remove('active')};
-document.querySelectorAll('.welcome-color').forEach(b=>b.onclick=()=>{document.querySelectorAll('.welcome-color').forEach(x=>x.classList.toggle('active',x===b));backgroundMode=b.dataset.bg});
-document.getElementById('welcomeCustomBg').oninput=e=>{backgroundMode=e.target.value;document.querySelectorAll('.welcome-color').forEach(x=>x.classList.remove('active'))};
-document.getElementById('startStudio').onclick=()=>{
- artistName=document.getElementById('artistName').value.trim()||'فنان';
- localStorage.setItem('seifArtistName',artistName);
- if(welcomeOrientation!==orientation)setOrientation(welcomeOrientation);
- if(backgroundMode==='transparent'){document.getElementById('transparentBg').click()}else{paper.style.background=backgroundMode;paper.style.backgroundImage='none';document.getElementById('paperColor').value=backgroundMode}
- document.getElementById('artistDisplay').textContent='— '+artistName;
- document.getElementById('welcomeScreen').style.display='none';
+// Optional profile name: configure it later from Settings.
+const artistNameInput=document.getElementById('artistNameSetting');
+artistNameInput.value=artistName;
+document.getElementById('saveArtistName').onclick=()=>{
+ artistName=artistNameInput.value.trim();
+ if(artistName)localStorage.setItem('seifArtistName',artistName);else localStorage.removeItem('seifArtistName');
+ document.getElementById('artistDisplay').textContent=artistName?'— '+artistName:'';
 };
+if(artistName)document.getElementById('artistDisplay').textContent='— '+artistName;
 renderLayers();drawWheel();buttons();
 })();
 </script>
