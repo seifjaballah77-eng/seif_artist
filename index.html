@@ -111,7 +111,8 @@
     <div class="layer-actions"><button id="addLayer">＋ طبقة</button><button id="clearLayer">مسح الطبقة</button></div>
     <p class="hint">هذه النسخة تدعم طبقات رسم مستقلة. اختر طبقة للعمل عليها، ويمكن إخفاؤها أو إظهارها.</p>
    </div>
-\n  <div class="section"><h3>الشكل</h3><div class="shape-grid"><button data-tool="line">خط</button><button data-tool="rect">مستطيل</button><button data-tool="ellipse">بيضاوي</button><button data-tool="arrow">سهم</button><button data-tool="brush">حر</button><button data-tool="eraser">ممحاة</button></div></div>
+
+  <div class="section"><h3>الشكل</h3><div class="shape-grid"><button data-tool="line">خط</button><button data-tool="rect">مستطيل</button><button data-tool="ellipse">بيضاوي</button><button data-tool="arrow">سهم</button><button data-tool="brush">حر</button><button data-tool="eraser">ممحاة</button></div></div>
   
    <div class="section"><h3>اتجاه مساحة العمل</h3><div class="orientation-control"><button id="landscapeBtn" class="active">▰ أفقي</button><button id="portraitBtn">▯ عمودي</button></div><div class="orientation-note" id="orientationNote">★ الوضع الأفقي موصى به للرسم والعمل الواسع</div><p class="hint">يمكنك تغيير الاتجاه في أي وقت. سيتم الحفاظ على رسوماتك وطبقاتك أثناء التحويل.</p></div>
   <div class="section"><h3>اللوحة</h3><div class="field"><label>لون الخلفية</label><div class="color-row"><input id="paperColor" type="color" value="#ffffff"><span class="hint">خلفية مساحة العمل</span></div><button id="transparentBg" style="width:100%;padding:8px;margin-top:8px">خلفية شفافة</button></div><button id="resetView" style="width:100%;padding:9px">إعادة ضبط العرض</button></div>
@@ -125,7 +126,9 @@
 const paper=document.getElementById('paper'), viewport=document.getElementById('viewport');
 let tool='brush',color='#24242a',size=8,opacity=1,drawing=false,start=null,last=null,history=[],redo=[],zoom=1;
 let layers=[],activeLayer=0,brushPreset='ink',tip='round',hue=35,saturation=.85,brightness=.9;
-let orientation='landscape',docW=1600,docH=1100;\nlet backgroundMode='#ffffff',artistName=localStorage.getItem('seifArtistName')||'',userNumber=localStorage.getItem('seifArtistUserNumber');\nif(!userNumber){userNumber=''+(1000+Math.floor(Math.random()*9000));localStorage.setItem('seifArtistUserNumber',userNumber)}
+let orientation='landscape',docW=1600,docH=1100;
+let backgroundMode='#ffffff',artistName=localStorage.getItem('seifArtistName')||'',userNumber=localStorage.getItem('seifArtistUserNumber');
+if(!userNumber){userNumber=''+(1000+Math.floor(Math.random()*9000));localStorage.setItem('seifArtistUserNumber',userNumber)}
 const names={brush:'الفرشاة',eraser:'الممحاة',fill:'دلو التعبئة',line:'خط مستقيم',rect:'مستطيل',ellipse:'بيضاوي',arrow:'سهم',hand:'تحريك اللوحة'};
 const art=document.getElementById('art'),preview=document.getElementById('preview'),pctx=preview.getContext('2d');
 function makeLayer(name){const c=document.createElement('canvas');c.width=docW;c.height=docH;c.style.cssText='position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none';paper.insertBefore(c,preview);const layer={name,canvas:c,ctx:c.getContext('2d'),visible:true};c.addEventListener('pointerdown',down);c.addEventListener('pointermove',move);c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);return layer}
