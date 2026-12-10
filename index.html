@@ -117,6 +117,7 @@ button:hover{border-color:#ffffff38}
   <button id="redoBtn" title="إعادة">↷ <span class="wide">إعادة</span></button>
   <button id="clearBtn" title="مسح اللوحة">مسح</button>
   <button class="primary" id="exportBtn">تنزيل PNG ↓</button>
+  <button id="settingsToggle" class="settings-toggle" aria-expanded="false">⚙ الإعدادات</button>
  </div>
 </header>
 <main class="workspace">
@@ -141,7 +142,7 @@ button:hover{border-color:#ffffff38}
    </div>
   </div>
  </section>
- <aside class="side">
+ <aside class="side" id="settingsPanel"><div class="side-mobile-head"><strong>الإعدادات</strong><button id="settingsClose" aria-label="إغلاق الإعدادات">×</button></div>
   <div class="section"><h3>إعدادات الأداة</h3>
    <div class="field"><label><span>اللون</span><span id="colorText">#24242A</span></label><div class="color-row"><input id="color" type="color" value="#24242a"><span class="hint">اختر لون الرسم</span></div>
     <div class="swatches">
@@ -166,10 +167,10 @@ button:hover{border-color:#ffffff38}
 
   <div class="section"><h3>الشكل</h3><div class="shape-grid"><button data-tool="line">خط</button><button data-tool="rect">مستطيل</button><button data-tool="ellipse">بيضاوي</button><button data-tool="arrow">سهم</button><button data-tool="brush">حر</button><button data-tool="eraser">ممحاة</button></div></div>
   
-   <div class="section"><h3>الملف الشخصي</h3><div class="field"><label for="artistNameSetting">اسم الفنان (اختياري)</label><input id="artistNameSetting" maxlength="24" placeholder="أضف اسمك لاحقاً" style="width:100%;padding:9px;border:1px solid var(--line);border-radius:9px;background:#19191e;color:var(--text)"></div><button id="saveArtistName" style="width:100%;padding:8px">حفظ الاسم</button></div>
-   <div class="section"><h3>اتجاه مساحة العمل</h3><div class="orientation-control"><button id="landscapeBtn" class="active">▰ أفقي</button><button id="portraitBtn">▯ عمودي</button></div><div class="orientation-note" id="orientationNote">★ الوضع الأفقي موصى به للرسم والعمل الواسع</div><p class="hint">يمكنك تغيير الاتجاه في أي وقت. سيتم الحفاظ على رسوماتك وطبقاتك أثناء التحويل.</p></div>
-  <div class="section"><h3>اللوحة</h3><div class="field"><label>لون الخلفية</label><div class="color-row"><input id="paperColor" type="color" value="#ffffff"><span class="hint">خلفية مساحة العمل</span></div><button id="transparentBg" style="width:100%;padding:8px;margin-top:8px">خلفية شفافة</button></div><button id="resetView" style="width:100%;padding:9px">إعادة ضبط العرض</button></div>
-  <div class="hint">نصيحة: اسحب على اللوحة للرسم. استخدم Ctrl + Z للتراجع و Ctrl + Shift + Z للإعادة. يمكنك تنزيل عملك بصيغة PNG.</div>
+   <details class="section secondary-section"><summary>الملف الشخصي</summary><div class="details-body"><div class="field"><label for="artistNameSetting">اسم الفنان (اختياري)</label><input id="artistNameSetting" maxlength="24" placeholder="أضف اسمك لاحقاً" style="width:100%;padding:9px;border:1px solid var(--line);border-radius:9px;background:#19191e;color:var(--text)"></div><button id="saveArtistName" style="width:100%;padding:8px">حفظ الاسم</button></div></details>
+<details class="section secondary-section"><summary>اتجاه مساحة العمل</summary><div class="details-body"><div class="orientation-control"><button id="landscapeBtn" class="active">▰ أفقي</button><button id="portraitBtn">▯ عمودي</button></div><div class="orientation-note" id="orientationNote">★ الوضع الأفقي موصى به للرسم والعمل الواسع</div><p class="hint">يمكنك تغيير الاتجاه في أي وقت. سيتم الحفاظ على رسوماتك وطبقاتك أثناء التحويل.</p></div></details>
+<details class="section secondary-section"><summary>اللوحة والخلفية</summary><div class="details-body"><div class="field"><label>لون الخلفية</label><div class="color-row"><input id="paperColor" type="color" value="#ffffff"><span class="hint">خلفية مساحة العمل</span></div><button id="transparentBg" style="width:100%;padding:8px;margin-top:8px">خلفية شفافة</button></div><button id="resetView" style="width:100%;padding:9px">إعادة ضبط العرض</button></div></details>
+<div class="hint">نصيحة: اسحب على اللوحة للرسم. استخدم Ctrl + Z للتراجع و Ctrl + Shift + Z للإعادة. يمكنك تنزيل عملك بصيغة PNG.</div>
  </aside>
 </main>
 <footer class="bottom"><span>SEIF ARTIST <span style="color:#666">·</span> مساحة إبداعك</span><div class="zoom"><button id="zoomOut">−</button><span id="zoomLabel">100%</span><button id="zoomIn">+</button></div></footer>
@@ -218,6 +219,13 @@ function down(e){if(e.button!==0&&e.pointerType==='mouse')return;const c=e.curre
 function move(e){const c=e.currentTarget,q=point(e,c);document.getElementById('coord').textContent='X: '+Math.round(q.x)+' · Y: '+Math.round(q.y);if(!drawing)return;if(tool==='hand'){viewport.scrollLeft=start.left-(e.clientX-start.x);viewport.scrollTop=start.top-(e.clientY-start.y);return}if(['brush','eraser'].includes(tool)){segment(last,q,active());last=q}else{pctx.clearRect(0,0,preview.width,preview.height);shape(pctx,start,q)}}
 function up(e){if(!drawing)return;drawing=false;document.querySelector('.app').classList.remove('is-drawing');document.querySelector('.app').classList.remove('is-drawing');if(tool==='hand')return;if(!['brush','eraser'].includes(tool)){snapshot();shape(active(),start,point(e,e.currentTarget));pctx.clearRect(0,0,preview.width,preview.height)}start=null;last=null}
 document.querySelectorAll('[data-tool]').forEach(b=>b.addEventListener('click',()=>selectTool(b.dataset.tool)));
+const settingsPanel=document.getElementById('settingsPanel');
+const settingsToggle=document.getElementById('settingsToggle');
+const closeSettings=()=>{settingsPanel.classList.remove('mobile-open');settingsToggle.setAttribute('aria-expanded','false')};
+settingsToggle.addEventListener('click',()=>{const open=!settingsPanel.classList.contains('mobile-open');settingsPanel.classList.toggle('mobile-open',open);settingsToggle.setAttribute('aria-expanded',String(open))});
+document.getElementById('settingsClose').addEventListener('click',closeSettings);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSettings()});
+
 
 const settingsPanel=document.getElementById('settingsPanel');
 const settingsToggle=document.getElementById('settingsToggle');
