@@ -1,169 +1,98 @@
 <!doctype html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#1e1e22">
 <title>SEIF ARTIST — Digital Studio</title>
 <style>
-:root{color-scheme:dark;--bg:#1e1e22;--panel:#25252a;--panel2:#2d2d33;--line:#3a3a42;--muted:#9999a4;--text:#eeeeF2;--accent:#d99a54;--accent2:#edbd83}
-:root.light{color-scheme:light;--bg:#e9e9ed;--panel:#f6f6f8;--panel2:#fff;--line:#d4d4dc;--muted:#666875;--text:#25252b;--accent:#bd7734;--accent2:#e2a96d}
-*{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden;background:var(--bg);color:var(--text);font:13px/1.4 Inter,Segoe UI,Arial,sans-serif}button,input,select{font:inherit}button{color:inherit;background:var(--panel2);border:1px solid var(--line);border-radius:7px;padding:7px 10px;cursor:pointer;transition:.15s}button:hover{border-color:#777f8b;background:#303640}button.active,.primary{background:#57402a;border-color:#a8783d;color:#ffe0b4}.app{height:100%;display:grid;grid-template-rows:54px 1fr 27px}.topbar{display:flex;align-items:center;gap:10px;padding:0 14px;background:#1d2025;border-bottom:1px solid var(--line)}.brand{font-weight:800;letter-spacing:1.8px;font-size:15px;white-space:nowrap}.brand span{color:var(--accent)}.docname{color:#c7cbd2;margin-left:12px;padding-left:14px;border-left:1px solid var(--line)}.top-actions{display:flex;gap:6px;margin-left:auto}.top-actions button{font-size:12px}.workspace{min-height:0;display:grid;grid-template-columns:58px 235px minmax(300px,1fr) 250px}.toolrail{background:#1d2025;border-right:1px solid var(--line);display:flex;align-items:center;flex-direction:column;padding:10px 6px;gap:6px}.tool{width:42px;height:40px;padding:0;font-size:17px;display:grid;place-items:center}.tool small{font-size:9px;color:var(--muted)}.side{background:var(--panel);min-height:0;overflow:auto;border-right:1px solid var(--line)}.right{border-right:0;border-left:1px solid var(--line)}.panel-head{height:42px;padding:0 13px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);font-weight:700;letter-spacing:.4px}.panel-section{padding:13px;border-bottom:1px solid var(--line)}.section-title{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#aeb4be;margin-bottom:12px;font-weight:700}.field{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0;color:#c4c9d1}.field input[type=range]{width:112px;accent-color:var(--accent)}.field input[type=color]{width:35px;height:27px;border:0;background:none;padding:0}.field output{min-width:28px;text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}.field select{max-width:130px;background:#171a1f;color:var(--text);border:1px solid var(--line);padding:6px;border-radius:6px}.swatches{display:flex;gap:7px;flex-wrap:wrap}.swatch{width:24px;height:24px;border-radius:50%;border:2px solid #555;padding:0}.stage{min-width:0;min-height:0;display:flex;flex-direction:column;background:#121418}.stagebar{height:40px;display:flex;align-items:center;justify-content:space-between;padding:0 13px;border-bottom:1px solid #292d34;color:var(--muted);font-size:11px}.canvas-wrap{flex:1;min-height:0;overflow:hidden;display:grid;place-items:center;position:relative;background-color:#15181d;background-image:radial-gradient(#30353e 1px,transparent 1px);background-size:18px 18px}.paper{position:relative;width:min(78%,900px);height:min(82%,700px);background:#fff;box-shadow:0 12px 55px #0009;touch-action:none}.paper canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}.paper #vectorLayer{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}.paper #vectorLayer .shape-object{pointer-events:all;cursor:move}.paper #vectorLayer .shape-object.selected{filter:drop-shadow(0 0 2px #d99a54)}.shape-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.shape-grid button{padding:9px 2px;font-size:17px}.shape-search{width:100%;background:#171a1f;color:var(--text);border:1px solid var(--line);border-radius:7px;padding:8px;margin-bottom:9px}.shape-category{font-size:10px;color:var(--muted);margin:12px 0 6px;text-transform:uppercase;letter-spacing:.8px}.paper #paint{cursor:crosshair}.empty-hint{position:absolute;bottom:16px;color:#727985;font-size:11px;pointer-events:none}.layers{display:flex;flex-direction:column;gap:5px}.layer{display:flex;align-items:center;gap:8px;padding:8px;background:#292e36;border:1px solid transparent;border-radius:7px;cursor:pointer}.layer.selected{border-color:#a8783d;background:#3a3025}.layer .eye{color:#b8bec8}.layer .layername{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.layer .thumb{width:27px;height:27px;border:1px solid #505762;background:#fff;border-radius:4px}.layer-actions{display:flex;gap:5px}.layer-actions button{padding:5px 8px}.status{background:#1d2025;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 12px;color:var(--muted);font-size:10px}.status strong{color:#d8dce2;font-weight:500}.hidden{display:none!important}.separator{height:1px;background:var(--line);margin:9px 0}.hint{color:var(--muted);font-size:11px;line-height:1.6}.mobile-menu{display:none}
-.mode-trigger{white-space:nowrap}.tool-options{height:42px;display:flex;align-items:center;gap:15px;padding:0 14px;background:#222228;border-bottom:1px solid var(--line);overflow-x:auto}
-.tool-options .field{margin:0;white-space:nowrap}.tool-options input[type=range]{width:105px}.tool-options label{font-size:11px;color:var(--muted)}
-.mode-welcome{position:fixed;inset:0;z-index:50;background:#090a0cdd;display:grid;place-items:center;padding:20px}.mode-dialog{width:min(900px,100%);background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:0 25px 90px #0009}
-.mode-dialog h1{font-size:24px;margin:0 0 7px}.mode-dialog p{color:var(--muted);margin:0 0 22px}.mode-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.mode-card{text-align:left;padding:18px;border-radius:12px;min-height:190px;background:var(--panel2)}.mode-card .mode-icon{font-size:28px;display:block;margin-bottom:16px}.mode-card strong{display:block;font-size:15px;margin-bottom:7px}.mode-card span:last-child{font-size:12px;color:var(--muted);line-height:1.6}
-.mobile-tools{display:none}body.mode-pen .workspace{grid-template-columns:50px minmax(0,1fr) 230px}body.mode-pen .left{display:none}
-body.mode-pen .right{position:absolute;right:10px;top:104px;bottom:38px;width:230px;z-index:5;border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 30px #0008}
-body.mode-touch .workspace{grid-template-columns:minmax(0,1fr)}body.mode-touch .toolrail,body.mode-touch .left{display:none}
-body.mode-touch .right{display:none;position:fixed;z-index:20;left:8px;right:8px;bottom:65px;width:auto;max-height:60vh;border:1px solid var(--line);border-radius:14px}
-body.mode-touch.drawer-open .right{display:block}body.mode-touch .stage{grid-column:1}
-body.mode-touch .mobile-tools{display:flex;position:fixed;z-index:15;bottom:0;left:0;right:0;justify-content:space-around;padding:8px;background:#202127f5;border-top:1px solid var(--line)}
-body.mode-touch .mobile-tools button{min-width:44px;min-height:44px}body.mode-touch .app{grid-template-rows:48px 1fr 24px}
-body.focus-mode .left,body.focus-mode .right,body.focus-mode .toolrail,body.focus-mode .topbar,body.focus-mode .tool-options,body.focus-mode .status{display:none!important}
-body.focus-mode .workspace{display:block}body.focus-mode .stage{height:100vh}body.focus-mode .stagebar{display:none}
-body[dir=rtl] .docname{margin-left:0;margin-right:12px;border-left:0;border-right:1px solid var(--line);padding-left:0;padding-right:14px}
-@media(max-width:700px){.mode-cards{grid-template-columns:1fr}.mode-dialog{padding:18px}.mode-card{min-height:0;padding:14px}}
-@media(max-width:950px){.workspace{grid-template-columns:52px minmax(0,1fr) 220px}.left{display:none}.right{width:220px}}@media(max-width:650px){.workspace{grid-template-columns:48px minmax(0,1fr)}.right{display:none}.topbar{padding:0 8px}.docname{display:none}.top-actions button{padding:6px}.top-actions .optional{display:none}.paper{width:94%;height:78%}}
+:root{color-scheme:dark;--bg:#1e1e22;--panel:#26262c;--panel2:#2d2d34;--line:#3a3a43;--text:#f2f1f5;--muted:#9a99a5;--accent:#e9a94b;--accent2:#f2c779}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:Inter,"Segoe UI",Tahoma,sans-serif}button,input{font:inherit}button{color:inherit;border:1px solid var(--line);background:var(--panel2);border-radius:10px;cursor:pointer;transition:.16s ease}button:hover{border-color:#77717e;background:#383840}button:disabled{opacity:.35;cursor:not-allowed}.app{height:100dvh;display:flex;flex-direction:column}.topbar{height:58px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 18px;border-bottom:1px solid var(--line);background:#222227;gap:12px}.brand{display:flex;align-items:center;gap:10px;direction:ltr;font-weight:800;letter-spacing:1.6px}.brand-mark{width:29px;height:29px;border:2px solid var(--accent);border-radius:9px;display:grid;place-items:center;color:var(--accent);font-size:15px}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:2px;font-weight:500;margin-top:2px}.top-actions{display:flex;align-items:center;gap:8px}.top-actions button{padding:8px 12px;font-size:12px}.primary{background:var(--accent);border-color:var(--accent);color:#211b13;font-weight:700}.primary:hover{background:var(--accent2);border-color:var(--accent2)}.workspace{flex:1;min-height:0;display:grid;grid-template-columns:72px 1fr 260px;direction:ltr}.tools{background:#242429;border-right:1px solid var(--line);padding:12px 9px;display:flex;flex-direction:column;align-items:center;gap:7px;overflow:auto}.tool{width:48px;height:45px;display:grid;place-items:center;font-size:19px;position:relative}.tool.active{background:#493a27;border-color:var(--accent);color:var(--accent)}.tool[title]:hover:after{content:attr(title);position:absolute;left:56px;z-index:20;white-space:nowrap;background:#111;color:white;padding:6px 9px;border-radius:6px;font-size:11px;pointer-events:none}.tool-sep{width:30px;height:1px;background:var(--line);margin:5px 0}.stage{min-width:0;min-height:0;display:flex;flex-direction:column;background:#19191d;position:relative}.stage-head{height:42px;flex:none;border-bottom:1px solid #303038;display:flex;align-items:center;justify-content:space-between;padding:0 14px;color:var(--muted);font-size:11px}.stage-head .left{display:flex;align-items:center;gap:12px;direction:ltr}.dot{width:7px;height:7px;border-radius:50%;background:#65b88b;display:inline-block;margin-right:5px}.viewport{flex:1;min-height:0;overflow:hidden;position:relative;display:grid;place-items:center;touch-action:none;background-color:#19191d;background-image:radial-gradient(#34343b 1px,transparent 1px);background-size:20px 20px}.paper-wrap{position:relative;width:min(86%,1000px);height:min(84%,700px);min-width:260px;min-height:220px;box-shadow:0 18px 55px #0008;background:#fff;overflow:hidden}.paper-wrap canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}.paper-wrap .overlay{pointer-events:none}.side{background:#242429;border-left:1px solid var(--line);padding:15px;overflow:auto;direction:rtl}.side h3{font-size:12px;margin:3px 0 14px;color:#e7e5eb;letter-spacing:.3px}.section{padding-bottom:17px;margin-bottom:16px;border-bottom:1px solid var(--line)}.field{margin:12px 0}.field label{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-bottom:8px}.field input[type=range]{width:100%;accent-color:var(--accent)}.color-row{display:flex;align-items:center;gap:10px}.color-row input[type=color]{width:43px;height:37px;border:1px solid var(--line);background:transparent;border-radius:9px;padding:3px}.swatches{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.swatch{width:22px;height:22px;border-radius:50%;border:2px solid #ffffff30;padding:0}.swatch.selected{outline:2px solid var(--accent);outline-offset:2px}.shape-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.shape-grid button{height:37px;font-size:11px}.shape-grid button.active{border-color:var(--accent);color:var(--accent)}.hint{font-size:10px;line-height:1.7;color:var(--muted)}.bottom{height:34px;flex:none;border-top:1px solid var(--line);background:#222227;display:flex;align-items:center;justify-content:space-between;padding:0 14px;color:var(--muted);font-size:10px}.bottom .zoom{display:flex;align-items:center;gap:10px;direction:ltr}.bottom button{padding:2px 8px;font-size:12px}.mobile-tools{display:none}
+@media(max-width:850px){.workspace{grid-template-columns:58px 1fr}.side{display:none}.tools{padding:8px 5px}.tool{width:42px;height:42px}.topbar{padding:0 10px}.brand{font-size:12px}.top-actions button{padding:7px 9px}.paper-wrap{width:94%;height:82%}}
+@media(max-width:520px){.topbar{height:52px}.top-actions button .wide{display:none}.stage-head{height:35px}.bottom{height:32px}.workspace{grid-template-columns:52px 1fr}.tools{gap:5px}.tool{width:40px;height:40px}.paper-wrap{min-width:220px;min-height:220px}.top-actions{gap:5px}}
 </style>
 </head>
 <body>
 <div class="app">
 <header class="topbar">
- <div class="brand">SEIF <span>ARTIST</span></div><div class="docname" id="docName">Untitled artwork</div>
+ <div class="brand"><div class="brand-mark">S</div><div>SEIF ARTIST<small>DIGITAL DRAWING STUDIO</small></div></div>
  <div class="top-actions">
-  <button id="newBtn">New</button><button id="modeBtn">Mode ▾</button><button id="themeBtn">◐</button><button id="langBtn">ع / EN</button><button id="openBtn">Open</button><button id="saveBtn" class="primary">Save</button><button id="exportBtn">Export PNG</button><button class="optional" id="undoBtn">↶ Undo</button><button class="optional" id="redoBtn">↷ Redo</button>
- </div><input id="fileInput" type="file" accept="image/*,.json" hidden>
+  <button id="undoBtn" title="تراجع">↶ <span class="wide">تراجع</span></button>
+  <button id="redoBtn" title="إعادة">↷ <span class="wide">إعادة</span></button>
+  <button id="clearBtn" title="مسح اللوحة">مسح</button>
+  <button class="primary" id="exportBtn">تنزيل PNG ↓</button>
+ </div>
 </header>
-<div class="tool-options" id="toolOptions"><strong>Tool settings</strong><label>Size <input id="sizeTop" type="range" min="1" max="120" value="5"></label><label>Opacity <input id="opacityTop" type="range" min="1" max="100" value="100"></label><label>Stabilizer <input id="stabilizer" type="range" min="0" max="100" value="20"></label><button id="focusBtn">Focus · Tab</button></div>
-<div class="workspace">
- <nav class="toolrail" aria-label="Tools">
-  <button class="tool active" data-tool="brush" title="Brush (B)">✎</button><button class="tool" data-tool="eraser" title="Eraser (E)">◩</button><button class="tool" data-tool="line" title="Line (L)">／</button><button class="tool" data-tool="rect" title="Rectangle (R)">▱</button><button class="tool" data-tool="ellipse" title="Ellipse (O)">◯</button><button class="tool" data-tool="fill" title="Fill">▨</button><button class="tool" data-tool="eyedropper" title="Eyedropper (I)">⌖</button><button class="tool" data-tool="hand" title="Move canvas (H)">✋</button><button class="tool" data-tool="arrow" title="Arrow (A)">➜</button>
+<main class="workspace">
+ <nav class="tools" aria-label="أدوات الرسم">
+  <button class="tool active" data-tool="brush" title="فرشاة (B)">✎</button>
+  <button class="tool" data-tool="eraser" title="ممحاة (E)">▱</button>
+  <div class="tool-sep"></div>
+  <button class="tool" data-tool="line" title="خط مستقيم">╱</button>
+  <button class="tool" data-tool="rect" title="مستطيل">□</button>
+  <button class="tool" data-tool="ellipse" title="دائرة / بيضاوي">◯</button>
+  <button class="tool" data-tool="arrow" title="سهم">↗</button>
+  <div class="tool-sep"></div>
+  <button class="tool" data-tool="hand" title="تحريك اللوحة">✋</button>
  </nav>
- <aside class="side left">
-  <div class="panel-head">Brush library <button id="resetBrush">↺</button></div>
-  <div class="panel-section"><div class="section-title">Basic brushes</div>
-   <button style="width:100%;text-align:left;margin-bottom:6px" class="brush-preset active" data-size="5" data-opacity="1">●  Studio Pen</button>
-   <button style="width:100%;text-align:left;margin-bottom:6px" class="brush-preset" data-size="18" data-opacity=".45">◉  Soft Airbrush</button>
-   <button style="width:100%;text-align:left;margin-bottom:6px" class="brush-preset" data-size="9" data-opacity=".8">▰  Marker</button>
-   <button style="width:100%;text-align:left" class="brush-preset" data-size="2" data-opacity="1">╱  Fine Inker</button>
+ <section class="stage">
+  <div class="stage-head"><span>لوحة الرسم <span class="dot"></span></span><div class="left"><span id="coord">X: 0 · Y: 0</span><span id="toolName">الفرشاة</span></div></div>
+  <div class="viewport" id="viewport">
+   <div class="paper-wrap" id="paper">
+    <canvas id="art" width="1600" height="1100"></canvas>
+    <canvas id="preview" class="overlay" width="1600" height="1100"></canvas>
+   </div>
   </div>
-  <div class="panel-section"><div class="section-title">Shapes library</div><input id="shapeSearch" class="shape-search" placeholder="Search shapes…"><div class="shape-category">Basic geometry</div><div class="shape-grid" id="shapeGrid"><button data-shape="rect">▱</button><button data-shape="rounded">▢</button><button data-shape="ellipse">◯</button><button data-shape="circle">●</button><button data-shape="triangle">△</button><button data-shape="diamond">◇</button><button data-shape="star">☆</button><button data-shape="pentagon">⬠</button><button data-shape="hexagon">⬡</button><button data-shape="cross">✚</button><button data-shape="ring">◎</button><button data-shape="arrow">➜</button><button data-shape="heart">♡</button><button data-shape="cloud">☁</button><button data-shape="sun">☼</button><button data-shape="lightning">ϟ</button></div><p class="hint">Add editable vector shapes. Drag to move; Delete removes the selected shape.</p></div><div class="panel-section"><div class="section-title">Quick colors</div><div class="swatches" id="swatches">
-   <button class="swatch" style="background:#17191d" data-color="#17191d"></button><button class="swatch" style="background:#ffffff" data-color="#ffffff"></button><button class="swatch" style="background:#d94d45" data-color="#d94d45"></button><button class="swatch" style="background:#e6a24b" data-color="#e6a24b"></button><button class="swatch" style="background:#e8cf6a" data-color="#e8cf6a"></button><button class="swatch" style="background:#6d9c79" data-color="#6d9c79"></button><button class="swatch" style="background:#5f8dbb" data-color="#5f8dbb"></button><button class="swatch" style="background:#8b73a8" data-color="#8b73a8"></button>
-  </div></div>
-  <div class="panel-section"><div class="section-title">Getting started</div><p class="hint">Choose a tool, set your brush and color, then draw directly on the canvas. Add layers to separate your artwork.</p></div>
- </aside>
- <main class="stage">
-  <div class="stagebar"><span id="toolLabel">Brush tool</span><span><span id="zoomLabel">100%</span> · 1920 × 1080</span></div>
-  <div class="canvas-wrap"><div class="paper" id="paper"><canvas id="base"></canvas><canvas id="paint"></canvas><svg id="vectorLayer" xmlns="http://www.w3.org/2000/svg"></svg></div><div class="empty-hint">Your canvas · Start creating</div></div>
- </main>
- <aside class="side right">
-  <div class="panel-head">Properties <span style="color:var(--muted);font-size:11px">STUDIO</span></div>
-  <div class="panel-section"><div class="section-title">Brush settings</div>
-   <div class="field"><label for="size">Size</label><input id="size" type="range" min="1" max="120" value="5"><output id="sizeVal">5 px</output></div>
-   <div class="field"><label for="opacity">Opacity</label><input id="opacity" type="range" min="1" max="100" value="100"><output id="opacityVal">100%</output></div>
-   <div class="field"><label for="hardness">Hardness</label><input id="hardness" type="range" min="1" max="100" value="85"><output id="hardnessVal">85%</output></div>
-   <div class="field"><label for="color">Foreground</label><input id="color" type="color" value="#202020"></div>
-   <div class="field"><label for="blend">Blend mode</label><select id="blend"><option value="source-over">Normal</option><option value="multiply">Multiply</option><option value="screen">Screen</option><option value="overlay">Overlay</option><option value="darken">Darken</option><option value="lighten">Lighten</option></select></div>
+ </section>
+ <aside class="side">
+  <div class="section"><h3>إعدادات الأداة</h3>
+   <div class="field"><label><span>اللون</span><span id="colorText">#24242A</span></label><div class="color-row"><input id="color" type="color" value="#24242a"><span class="hint">اختر لون الرسم</span></div>
+    <div class="swatches">
+     <button class="swatch selected" style="background:#24242a" data-color="#24242a"></button><button class="swatch" style="background:#ffffff" data-color="#ffffff"></button><button class="swatch" style="background:#e85d5d" data-color="#e85d5d"></button><button class="swatch" style="background:#e9a94b" data-color="#e9a94b"></button><button class="swatch" style="background:#f0d45b" data-color="#f0d45b"></button><button class="swatch" style="background:#65b88b" data-color="#65b88b"></button><button class="swatch" style="background:#55a9d6" data-color="#55a9d6"></button><button class="swatch" style="background:#9875d5" data-color="#9875d5"></button>
+    </div>
+   </div>
+   <div class="field"><label for="size">حجم الفرشاة <b id="sizeVal">8 px</b></label><input id="size" type="range" min="1" max="100" value="8"></div>
+   <div class="field"><label for="opacity">الشفافية <b id="opacityVal">100%</b></label><input id="opacity" type="range" min="5" max="100" value="100"></div>
   </div>
-  <div class="panel-section"><div class="section-title">Layers <span id="layerCount"></span></div><div class="layer-actions" style="margin-bottom:10px"><button id="addLayer" class="primary">＋ Layer</button><button id="deleteLayer">−</button><button id="mergeLayer">Merge ↓</button></div><div class="layers" id="layers"></div></div>
-  <div class="panel-section"><div class="section-title">Canvas</div><div class="field"><label>Background</label><input id="bgColor" type="color" value="#ffffff"></div><div class="field"><label>Canvas size</label><select id="canvasSize"><option value="1920,1080">1920 × 1080</option><option value="1080,1080">1080 × 1080</option><option value="1080,1920">1080 × 1920</option><option value="1600,1200">1600 × 1200</option></select></div><button id="applySize" style="width:100%">Apply size</button></div>
+  <div class="section"><h3>الشكل</h3><div class="shape-grid"><button data-tool="line">خط</button><button data-tool="rect">مستطيل</button><button data-tool="ellipse">بيضاوي</button><button data-tool="arrow">سهم</button><button data-tool="brush">حر</button><button data-tool="eraser">ممحاة</button></div></div>
+  <div class="section"><h3>اللوحة</h3><div class="field"><label>لون الخلفية</label><div class="color-row"><input id="paperColor" type="color" value="#ffffff"><span class="hint">خلفية مساحة العمل</span></div></div><button id="resetView" style="width:100%;padding:9px">إعادة ضبط العرض</button></div>
+  <div class="hint">نصيحة: اسحب على اللوحة للرسم. استخدم Ctrl + Z للتراجع و Ctrl + Shift + Z للإعادة. يمكنك تنزيل عملك بصيغة PNG.</div>
  </aside>
+</main>
+<footer class="bottom"><span>SEIF ARTIST <span style="color:#666">·</span> مساحة إبداعك</span><div class="zoom"><button id="zoomOut">−</button><span id="zoomLabel">100%</span><button id="zoomIn">+</button></div></footer>
 </div>
-<nav class="mobile-tools"><button data-mobile-tool="brush">✎</button><button data-mobile-tool="eraser">◩</button><button data-mobile-tool="line">／</button><button id="mobileColor">●</button><button id="mobileLayers">Layers</button><button id="mobileMore">More</button></nav>
-<footer class="status"><span><strong id="statusText">Ready</strong> · SEIF ARTIST preview</span><span>Local workspace · Autosave enabled</span></footer>
-</div>
-<div class="mode-welcome hidden" id="modeWelcome"><section class="mode-dialog"><h1>Choose your creative workspace</h1><p>Select how you want to create. You can switch modes anytime without losing your artwork.</p><div class="mode-cards"><button class="mode-card" data-mode="desktop"><span class="mode-icon">▣</span><strong>Desktop · Mouse & Keyboard</strong><span>Full professional layout, visible tool panels, precise controls and keyboard shortcuts. Best for detailed editing and design.</span></button><button class="mode-card" data-mode="pen"><span class="mode-icon">✎</span><strong>Pen Studio · Drawing Tablet</strong><span>Large canvas, floating panels and a pen-first workflow. Pressure and tilt depend on stylus support. Best for illustration and painting.</span></button><button class="mode-card" data-mode="touch"><span class="mode-icon">▤</span><strong>Touch Studio · Fingers</strong><span>Thumb-friendly bottom toolbar, sliding panels and touch gestures. Best for sketching and coloring on the move.</span></button></div><p style="margin-top:18px;font-size:11px">Change your mode anytime from the top bar.</p></section></div>
 <script>
 (()=>{
- const W=1920,H=1080,base=document.getElementById('base'),paint=document.getElementById('paint'),paper=document.getElementById('paper'),bctx=base.getContext('2d'),pctx=paint.getContext('2d');
- let width=W,height=H,tool='brush',drawing=false,start=null,last=null,active=0,layers=[],undoStack=[],redoStack=[],snapshot=null,selectedShape=null,shapeDrag=null;const svg=$('vectorLayer');
- let currentMode=localStorage.getItem('seifArtistMode')||'',lang=localStorage.getItem('seifArtistLang')||'en',penPressure=1;
- const $=id=>document.getElementById(id);
- function makeLayer(name){const c=document.createElement('canvas');c.width=width;c.height=height;return {name,canvas:c,visible:true,opacity:1};}
- function init(){base.width=width;base.height=height;paint.width=width;paint.height=height;svg.setAttribute('viewBox','0 0 '+width+' '+height);svg.innerHTML='';selectedShape=null;layers=[makeLayer('Sketch')];active=0;renderLayers();resizePaper();setStatus('New canvas ready');}
- function resizePaper(){const ratio=width/height;paper.style.aspectRatio=width+'/'+height;paper.style.width='min(86%, '+(ratio*720)+'px)';paper.style.height='auto';paper.style.maxHeight='86%';paper.style.maxWidth='90%';}
- function drawBase(){bctx.clearRect(0,0,width,height);bctx.fillStyle=$('bgColor').value;bctx.fillRect(0,0,width,height);}
- function composite(){pctx.clearRect(0,0,width,height);layers.forEach(l=>{if(!l.visible)return;pctx.save();pctx.globalAlpha=l.opacity;pctx.drawImage(l.canvas,0,0);pctx.restore();});}
- function renderLayers(){const root=$('layers');root.innerHTML='';layers.forEach((l,i)=>{const el=document.createElement('div');el.className='layer'+(i===active?' selected':'');el.innerHTML='<span class="eye">'+(l.visible?'◉':'○')+'</span><span class="thumb"></span><span class="layername"></span>';el.querySelector('.layername').textContent=l.name;el.querySelector('.eye').onclick=e=>{e.stopPropagation();l.visible=!l.visible;renderLayers();composite();};el.onclick=()=>{active=i;renderLayers();};root.append(el);});$('layerCount').textContent='('+layers.length+')';}
- function setStatus(s){$('statusText').textContent=s;}
- function setMode(mode){currentMode=mode;localStorage.setItem('seifArtistMode',mode);document.body.classList.remove('mode-desktop','mode-pen','mode-touch');document.body.classList.add('mode-'+mode);$('modeWelcome').classList.add('hidden');$('modeBtn').textContent=(mode==='desktop'?'Desktop':mode==='pen'?'Pen Studio':'Touch Studio')+' ▾';document.body.classList.remove('drawer-open');}
- function chooseMode(){$('modeWelcome').classList.remove('hidden');}
- function setLang(next){lang=next;localStorage.setItem('seifArtistLang',lang);document.documentElement.lang=lang;document.body.dir=lang==='ar'?'rtl':'ltr';$('langBtn').textContent=lang==='ar'?'EN / ع':'ع / EN';}
- function activeCtx(){return layers[active].canvas.getContext('2d');}
- function point(e){const r=paint.getBoundingClientRect();return {x:(e.clientX-r.left)*width/r.width,y:(e.clientY-r.top)*height/r.height};}
- function historyState(){return {layers:layers.map(l=>({name:l.name,visible:l.visible,opacity:l.opacity,canvas:l.canvas.toDataURL()})),shapes:svg.innerHTML};}function saveHistory(){undoStack.push(historyState());if(undoStack.length>25)undoStack.shift();redoStack=[];}
- function restore(data){const state=Array.isArray(data)?{layers:data,shapes:svg.innerHTML}:data;layers=state.layers.map(d=>{const l=makeLayer(d.name);l.visible=d.visible;l.opacity=d.opacity;const im=new Image();im.onload=()=>{l.canvas.getContext('2d').drawImage(im,0,0);composite();};im.src=d.canvas;return l;});svg.innerHTML=state.shapes||'';selectedShape=null;active=Math.max(0,layers.length-1);renderLayers();composite();}
- function undo(){if(!undoStack.length)return;redoStack.push(historyState());restore(undoStack.pop());setStatus('Undo');}
- function redo(){if(!redoStack.length)return;undoStack.push(historyState());restore(redoStack.pop());setStatus('Redo');}
- function settings(){return {size:+$('size').value,opacity:+$('opacity').value/100,color:$('color').value,hard:+$('hardness').value/100,blend:$('blend').value};}
- function stroke(ctx,a,z){const s=settings();ctx.save();ctx.globalCompositeOperation=tool==='eraser'?'destination-out':s.blend;ctx.globalAlpha=s.opacity;ctx.strokeStyle=s.color;ctx.fillStyle=s.color;ctx.lineWidth=s.size*penPressure;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(z.x,z.y);ctx.stroke();ctx.restore();}
- function begin(e){penPressure=e.pointerType==='pen'&&e.pressure>0?e.pressure:1;if(tool==='hand')return;const pt=point(e);if(tool==='eyedropper'){const px=pctx.getImageData(Math.max(0,Math.min(width-1,pt.x|0)),Math.max(0,Math.min(height-1,pt.y|0)),1,1).data;$('color').value='#'+[...px].slice(0,3).map(v=>v.toString(16).padStart(2,'0')).join('');return;}if(tool==='fill'){saveHistory();const c=activeCtx();c.save();c.globalAlpha=settings().opacity;c.fillStyle=settings().color;c.fillRect(0,0,width,height);c.restore();composite();return;}saveHistory();drawing=true;start=last=pt;snapshot=activeCtx().getImageData(0,0,width,height);paint.setPointerCapture(e.pointerId);if(tool==='brush'||tool==='eraser'){stroke(activeCtx(),pt,{x:pt.x+.01,y:pt.y+.01});composite();}}
- function move(e){if(!drawing)return;penPressure=e.pointerType==='pen'&&e.pressure>0?e.pressure:1;const pt=point(e);if(tool==='brush'||tool==='eraser'){stroke(activeCtx(),last,pt);last=pt;composite();}else{activeCtx().putImageData(snapshot,0,0);const c=activeCtx(),s=settings();c.save();c.globalAlpha=s.opacity;c.strokeStyle=s.color;c.lineWidth=s.size;c.lineCap='round';c.beginPath();if(tool==='line'){c.moveTo(start.x,start.y);c.lineTo(pt.x,pt.y);}else if(tool==='rect'){c.rect(start.x,start.y,pt.x-start.x,pt.y-start.y);}else if(tool==='ellipse'){c.ellipse((start.x+pt.x)/2,(start.y+pt.y)/2,Math.abs(pt.x-start.x)/2,Math.abs(pt.y-start.y)/2,0,0,Math.PI*2);}else if(tool==='arrow'){const ang=Math.atan2(pt.y-start.y,pt.x-start.x),head=Math.max(18,s.size*3);c.moveTo(start.x,start.y);c.lineTo(pt.x,pt.y);c.moveTo(pt.x,pt.y);c.lineTo(pt.x-head*Math.cos(ang-.48),pt.y-head*Math.sin(ang-.48));c.moveTo(pt.x,pt.y);c.lineTo(pt.x-head*Math.cos(ang+.48),pt.y-head*Math.sin(ang+.48));}c.stroke();c.restore();composite();}}
- function end(){if(!drawing)return;drawing=false;snapshot=null;setStatus('Stroke added');}
- paint.addEventListener('pointerdown',begin);paint.addEventListener('pointermove',move);paint.addEventListener('pointerup',end);paint.addEventListener('pointercancel',end);
- document.querySelectorAll('[data-tool]').forEach(btn=>btn.onclick=()=>{tool=btn.dataset.tool;document.querySelectorAll('[data-tool]').forEach(x=>x.classList.toggle('active',x===btn));$('toolLabel').textContent=tool[0].toUpperCase()+tool.slice(1)+' tool';paint.style.cursor=tool==='hand'?'grab':tool==='eyedropper'?'copy':'crosshair';});
- ['size','opacity','hardness'].forEach(id=>$(id).oninput=()=>$(id+'Val').textContent=id==='size'?$(id).value+' px':$(id).value+'%');
- document.querySelectorAll('.brush-preset').forEach(btn=>btn.onclick=()=>{$('size').value=btn.dataset.size;$('opacity').value=Math.round(+btn.dataset.opacity*100);$('sizeVal').textContent=btn.dataset.size+' px';$('opacityVal').textContent=$('opacity').value+'%';document.querySelectorAll('.brush-preset').forEach(x=>x.classList.toggle('active',x===btn));});
- document.querySelectorAll('[data-color]').forEach(btn=>btn.onclick=()=>{$('color').value=btn.dataset.color;});
- $('resetBrush').onclick=()=>{$('size').value=5;$('opacity').value=100;$('hardness').value=85;$('sizeVal').textContent='5 px';$('opacityVal').textContent='100%';$('hardnessVal').textContent='85%';};
- $('addLayer').onclick=()=>{layers.push(makeLayer('Layer '+(layers.length+1)));active=layers.length-1;renderLayers();setStatus('Layer added');};
- $('deleteLayer').onclick=()=>{if(layers.length===1){layers[0]=makeLayer('Layer 1');}else layers.splice(active,1);active=Math.max(0,active-1);renderLayers();composite();};
- $('mergeLayer').onclick=()=>{if(active===0)return;const upper=layers[active],lower=layers[active-1],c=lower.canvas.getContext('2d');c.globalAlpha=upper.opacity;c.drawImage(upper.canvas,0,0);layers.splice(active,1);active--;renderLayers();composite();};
- $('bgColor').oninput=drawBase;
- $('applySize').onclick=()=>{const [w,h]=$('canvasSize').value.split(',').map(Number);if(!confirm('Changing canvas size clears the current artwork. Continue?'))return;width=w;height=h;init();drawBase();};
- $('undoBtn').onclick=undo;$('redoBtn').onclick=redo;
- $('newBtn').onclick=()=>{if(confirm('Create a new canvas? Unsaved artwork will be cleared.')){init();drawBase();}};
- $('exportBtn').onclick=async()=>{const out=document.createElement('canvas');out.width=width;out.height=height;const c=out.getContext('2d');c.fillStyle=$('bgColor').value;c.fillRect(0,0,width,height);layers.forEach(l=>{if(l.visible){c.globalAlpha=l.opacity;c.drawImage(l.canvas,0,0);}});const vb=new Blob([new XMLSerializer().serializeToString(svg)],{type:'image/svg+xml'}),vu=URL.createObjectURL(vb),vi=new Image();await new Promise((ok,no)=>{vi.onload=ok;vi.onerror=no;vi.src=vu;});c.globalAlpha=1;c.drawImage(vi,0,0,width,height);URL.revokeObjectURL(vu);const a=document.createElement('a');a.download='seif-artist-artwork.png';a.href=out.toDataURL('image/png');a.click();setStatus('PNG exported');};
- $('saveBtn').onclick=()=>{const data={app:'SEIF ARTIST',version:2,width,height,bg:$('bgColor').value,shapes:svg.innerHTML,layers:layers.map(l=>({name:l.name,visible:l.visible,opacity:l.opacity,canvas:l.canvas.toDataURL()}))};const a=document.createElement('a');a.download='seif-artist-project.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);setStatus('Project saved');};
- $('openBtn').onclick=()=>$('fileInput').click();
- $('fileInput').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{if(f.name.endsWith('.json')){const d=JSON.parse(await f.text());width=d.width;height=d.height;init();$('bgColor').value=d.bg||'#ffffff';layers=d.layers.map(x=>{const l=makeLayer(x.name);l.visible=x.visible;l.opacity=x.opacity;const im=new Image();im.onload=()=>{l.canvas.getContext('2d').drawImage(im,0,0);composite();};im.src=x.canvas;return l;});active=layers.length-1;svg.innerHTML=d.shapes||'';svg.setAttribute('viewBox','0 0 '+width+' '+height);drawBase();renderLayers();composite();}else{const im=new Image();im.onload=()=>{saveHistory();const c=activeCtx();c.drawImage(im,0,0,width,height);composite();};im.src=URL.createObjectURL(f);}setStatus('File opened');}catch(err){alert('Could not open this file.');}e.target.value='';};
- document.addEventListener('keydown',e=>{if(e.target.matches('input,select'))return;if(e.ctrlKey&&e.key.toLowerCase()==='z'){e.preventDefault();undo();}else if(e.ctrlKey&&e.key.toLowerCase()==='y'){e.preventDefault();redo();}else{const map={b:'brush',e:'eraser',l:'line',r:'rect',o:'ellipse',i:'eyedropper',h:'hand',a:'arrow'};if(e.key==='Delete'&&selectedShape){saveHistory();selectedShape.remove();selectedShape=null;setStatus('Vector shape removed');}else if(map[e.key.toLowerCase()])document.querySelector('[data-tool="'+map[e.key.toLowerCase()]+'"]').click();}});
- init();drawBase();
-
- const shapeNames={rect:'Rectangle',rounded:'Rounded rectangle',ellipse:'Ellipse',circle:'Circle',triangle:'Triangle',diamond:'Diamond',star:'Star',pentagon:'Pentagon',hexagon:'Hexagon',cross:'Cross',ring:'Ring',arrow:'Arrow',heart:'Heart',cloud:'Cloud',sun:'Sun',lightning:'Lightning'};
- function shapeMarkup(type){const common='fill="'+$('color').value+'" fill-opacity="'+(+$('opacity').value/100)+'" stroke="#202020" stroke-width="5"';switch(type){
- case'rect':return '<rect x="0" y="0" width="360" height="240" '+common+'/>';
- case'rounded':return '<rect x="0" y="0" width="360" height="240" rx="42" '+common+'/>';
- case'ellipse':case'circle':return '<ellipse cx="180" cy="120" rx="'+(type==='circle'?115:175)+'" ry="115" '+common+'/>';
- case'triangle':return '<polygon points="180,5 355,235 5,235" '+common+'/>';
- case'diamond':return '<polygon points="180,0 360,120 180,240 0,120" '+common+'/>';
- case'star':return '<polygon points="180,0 222,83 315,96 247,163 263,240 180,198 97,240 113,163 45,96 138,83" '+common+'/>';
- case'pentagon':return '<polygon points="180,0 350,105 285,240 75,240 10,105" '+common+'/>';
- case'hexagon':return '<polygon points="90,0 270,0 360,120 270,240 90,240 0,120" '+common+'/>';
- case'cross':return '<path d="M130 0H230V70H300V170H230V240H130V170H60V70H130Z" '+common+'/>';
- case'ring':return '<path d="M180 10A110 110 0 1 1 179.9 10M180 65A55 55 0 1 0 180.1 65" fill-rule="evenodd" '+common+'/>';
- case'arrow':return '<path d="M0 85H235V15L360 120L235 225V155H0Z" '+common+'/>';
- case'heart':return '<path d="M180 225C145 190 10 105 35 48C60 -5 140 5 180 65C220 5 300 -5 325 48C350 105 215 190 180 225Z" '+common+'/>';
- case'cloud':return '<path d="M85 195A65 65 0 1 1 95 65A85 85 0 0 1 255 80A60 60 0 1 1 275 195Z" '+common+'/>';
- case'sun':return '<circle cx="180" cy="120" r="65" '+common+'/>';
- case'lightning':return '<path d="M205 0L65 140H155L125 240L300 80H205Z" '+common+'/>';
- default:return '';}}
- function addVectorShape(type){saveHistory();const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','shape-object');g.setAttribute('data-shape',type);g.setAttribute('transform','translate('+(width/2-180)+' '+(height/2-120)+')');g.innerHTML=shapeMarkup(type);svg.appendChild(g);selectShape(g);setStatus(shapeNames[type]+' added · Vector');}
- function selectShape(g){document.querySelectorAll('.shape-object').forEach(x=>x.classList.remove('selected'));selectedShape=g;if(g)g.classList.add('selected');}
- svg.addEventListener('pointerdown',e=>{const g=e.target.closest('.shape-object');if(!g)return;e.stopPropagation();selectShape(g);const p=point(e),m=/translate\(([-\d.]+)[ ,]([-\d.]+)\)/.exec(g.getAttribute('transform')||'translate(0 0)');saveHistory();shapeDrag={g,x:p.x,y:p.y,tx:+m[1],ty:+m[2]};svg.setPointerCapture(e.pointerId);});
- svg.addEventListener('pointermove',e=>{if(!shapeDrag)return;const p=point(e);shapeDrag.g.setAttribute('transform','translate('+(shapeDrag.tx+p.x-shapeDrag.x)+' '+(shapeDrag.ty+p.y-shapeDrag.y)+')');});
- svg.addEventListener('pointerup',()=>{if(shapeDrag){shapeDrag=null;setStatus('Vector shape moved');}});
- document.querySelectorAll('[data-shape]').forEach(btn=>btn.onclick=()=>addVectorShape(btn.dataset.shape));
- $('shapeSearch').oninput=()=>{const q=$('shapeSearch').value.trim().toLowerCase();document.querySelectorAll('[data-shape]').forEach(btn=>btn.classList.toggle('hidden',!shapeNames[btn.dataset.shape].toLowerCase().includes(q)));};
-
- $('sizeTop').oninput=()=>{$('size').value=$('sizeTop').value;$('sizeVal').textContent=$('size').value+' px';};
- $('opacityTop').oninput=()=>{$('opacity').value=$('opacityTop').value;$('opacityVal').textContent=$('opacity').value+'%';};
- $('size').oninput=()=>{$('sizeTop').value=$('size').value;$('sizeVal').textContent=$('size').value+' px';};
- $('opacity').oninput=()=>{$('opacityTop').value=$('opacity').value;$('opacityVal').textContent=$('opacity').value+'%';};
- $('modeBtn').onclick=chooseMode;
- document.querySelectorAll('[data-mode]').forEach(card=>card.onclick=()=>setMode(card.dataset.mode));
- $('themeBtn').onclick=()=>{document.documentElement.classList.toggle('light');localStorage.setItem('seifArtistTheme',document.documentElement.classList.contains('light')?'light':'dark');};
- if(localStorage.getItem('seifArtistTheme')==='light')document.documentElement.classList.add('light');
- $('langBtn').onclick=()=>setLang(lang==='en'?'ar':'en');setLang(lang);
- $('focusBtn').onclick=()=>document.body.classList.toggle('focus-mode');
- document.addEventListener('keydown',e=>{if(e.key==='Tab'&&!e.ctrlKey&&!e.altKey&&!e.target.matches('input,select,textarea')){e.preventDefault();document.body.classList.toggle('focus-mode');}});
- $('mobileLayers').onclick=()=>document.body.classList.toggle('drawer-open');
- $('mobileMore').onclick=()=>document.body.classList.toggle('drawer-open');
- $('mobileColor').onclick=()=>$('color').click();
- document.querySelectorAll('[data-mobile-tool]').forEach(btn=>btn.onclick=()=>document.querySelector('[data-tool="'+btn.dataset.mobileTool+'"]').click());
- if(currentMode)setMode(currentMode);else chooseMode();
+const art=document.getElementById('art'), preview=document.getElementById('preview'), ctx=art.getContext('2d'), pctx=preview.getContext('2d');
+const paper=document.getElementById('paper'), viewport=document.getElementById('viewport');
+let tool='brush',color='#24242a',size=8,opacity=1,drawing=false,start=null,last=null,history=[],redo=[],zoom=1;
+const names={brush:'الفرشاة',eraser:'الممحاة',line:'خط مستقيم',rect:'مستطيل',ellipse:'بيضاوي',arrow:'سهم',hand:'تحريك اللوحة'};
+function fillPaper(){ctx.save();ctx.globalCompositeOperation='destination-over';ctx.fillStyle=document.getElementById('paperColor').value;ctx.fillRect(0,0,art.width,art.height);ctx.restore()}
+function snapshot(){try{history.push(ctx.getImageData(0,0,art.width,art.height));if(history.length>35)history.shift();redo=[];buttons()}catch(e){}}
+function buttons(){document.getElementById('undoBtn').disabled=!history.length;document.getElementById('redoBtn').disabled=!redo.length}
+function selectTool(t){tool=t;document.querySelectorAll('[data-tool]').forEach(b=>b.classList.toggle('active',b.dataset.tool===t));document.getElementById('toolName').textContent=names[t]||t}
+function point(e){const r=art.getBoundingClientRect();return{x:(e.clientX-r.left)*art.width/r.width,y:(e.clientY-r.top)*art.height/r.height}}
+function setup(c){c.lineCap='round';c.lineJoin='round';c.lineWidth=size;c.strokeStyle=color;c.fillStyle=color;c.globalAlpha=opacity}
+function strokeSegment(a,b,c=ctx){setup(c);if(tool==='eraser'&&c===ctx){c.globalCompositeOperation='destination-out';c.globalAlpha=1;c.strokeStyle='#000';}else c.globalCompositeOperation='source-over';c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.stroke();c.globalCompositeOperation='source-over'}
+function drawShape(c,a,b){setup(c);c.globalCompositeOperation='source-over';c.beginPath();if(tool==='line'){c.moveTo(a.x,a.y);c.lineTo(b.x,b.y)}else if(tool==='rect'){c.rect(a.x,a.y,b.x-a.x,b.y-a.y)}else if(tool==='ellipse'){c.ellipse((a.x+b.x)/2,(a.y+b.y)/2,Math.abs(b.x-a.x)/2,Math.abs(b.y-a.y)/2,0,0,Math.PI*2)}else if(tool==='arrow'){const ang=Math.atan2(b.y-a.y,b.x-a.x),head=Math.max(18,size*3);c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.moveTo(b.x,b.y);c.lineTo(b.x-head*Math.cos(ang-.48),b.y-head*Math.sin(ang-.48));c.moveTo(b.x,b.y);c.lineTo(b.x-head*Math.cos(ang+.48),b.y-head*Math.sin(ang+.48))}c.stroke()}
+function down(e){if(e.button!==0&&e.pointerType==='mouse')return;const q=point(e);document.getElementById('coord').textContent='X: '+Math.round(q.x)+' · Y: '+Math.round(q.y);if(tool==='hand'){start={x:e.clientX,y:e.clientY,left:viewport.scrollLeft,top:viewport.scrollTop};drawing=true;return}drawing=true;start=q;last=q;art.setPointerCapture(e.pointerId);if(['brush','eraser'].includes(tool)){snapshot();strokeSegment(q,{x:q.x+.01,y:q.y+.01})}else pctx.clearRect(0,0,preview.width,preview.height)}
+function move(e){const q=point(e);document.getElementById('coord').textContent='X: '+Math.round(q.x)+' · Y: '+Math.round(q.y);if(!drawing)return;if(tool==='hand'){viewport.scrollLeft=start.left-(e.clientX-start.x);viewport.scrollTop=start.top-(e.clientY-start.y);return}if(['brush','eraser'].includes(tool)){strokeSegment(last,q);last=q}else{pctx.clearRect(0,0,preview.width,preview.height);drawShape(pctx,start,q)}}
+function up(e){if(!drawing)return;drawing=false;if(tool==='hand')return;if(!['brush','eraser'].includes(tool)){snapshot();drawShape(ctx,start,point(e));pctx.clearRect(0,0,preview.width,preview.height)}start=null;last=null}
+art.addEventListener('pointerdown',down);art.addEventListener('pointermove',move);art.addEventListener('pointerup',up);art.addEventListener('pointercancel',up);
+document.querySelectorAll('[data-tool]').forEach(b=>b.addEventListener('click',()=>selectTool(b.dataset.tool)));
+document.getElementById('color').addEventListener('input',e=>{color=e.target.value;document.getElementById('colorText').textContent=color;document.querySelectorAll('.swatch').forEach(s=>s.classList.toggle('selected',s.dataset.color===color))});
+document.querySelectorAll('.swatch').forEach(b=>b.addEventListener('click',()=>{color=b.dataset.color;document.getElementById('color').value=color;document.getElementById('colorText').textContent=color;document.querySelectorAll('.swatch').forEach(s=>s.classList.toggle('selected',s===b))}));
+document.getElementById('size').addEventListener('input',e=>{size=+e.target.value;document.getElementById('sizeVal').textContent=size+' px'});
+document.getElementById('opacity').addEventListener('input',e=>{opacity=+e.target.value/100;document.getElementById('opacityVal').textContent=e.target.value+'%'});
+document.getElementById('paperColor').addEventListener('input',e=>{paper.style.background=e.target.value});
+document.getElementById('undoBtn').onclick=()=>{if(!history.length)return;redo.push(ctx.getImageData(0,0,art.width,art.height));ctx.putImageData(history.pop(),0,0);buttons()};
+document.getElementById('redoBtn').onclick=()=>{if(!redo.length)return;history.push(ctx.getImageData(0,0,art.width,art.height));ctx.putImageData(redo.pop(),0,0);buttons()};
+document.getElementById('clearBtn').onclick=()=>{if(!confirm('هل تريد مسح اللوحة بالكامل؟'))return;snapshot();ctx.clearRect(0,0,art.width,art.height);fillPaper()};
+document.getElementById('exportBtn').onclick=()=>{const out=document.createElement('canvas');out.width=art.width;out.height=art.height;const o=out.getContext('2d');o.fillStyle=document.getElementById('paperColor').value;o.fillRect(0,0,out.width,out.height);o.drawImage(art,0,0);const a=document.createElement('a');a.download='seif-artist.png';a.href=out.toDataURL('image/png');a.click()};
+function setZoom(v){zoom=Math.max(.5,Math.min(2,v));paper.style.transform='scale('+zoom+')';paper.style.transformOrigin='center center';document.getElementById('zoomLabel').textContent=Math.round(zoom*100)+'%'}
+document.getElementById('zoomIn').onclick=()=>setZoom(zoom+.1);document.getElementById('zoomOut').onclick=()=>setZoom(zoom-.1);document.getElementById('resetView').onclick=()=>{setZoom(1);viewport.scrollTo(0,0)};
+document.addEventListener('keydown',e=>{if(e.target.matches('input'))return;if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();(e.shiftKey?document.getElementById('redoBtn'):document.getElementById('undoBtn')).click()}else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='y'){e.preventDefault();document.getElementById('redoBtn').click()}else if(e.key.toLowerCase()==='b')selectTool('brush');else if(e.key.toLowerCase()==='e')selectTool('eraser')});
+paper.style.background='#ffffff';buttons();
 })();
 </script>
 </body>
